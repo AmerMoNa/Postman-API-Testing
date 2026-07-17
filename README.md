@@ -79,9 +79,7 @@ Library API Testing.postman_collection.json
 ## 🌐 API Base URL
 
 ```
-https://rahulshettyacademy.com/Library
-```
-
+https://asaqa988.github.io/Api-Library-System-/index.html
 ---
 
 ## 📌 Learning Objectives
