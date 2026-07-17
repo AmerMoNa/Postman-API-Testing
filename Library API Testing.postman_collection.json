@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "54216390-e0d0-48a1-b62c-7aeb0916cb18",
+    "name": "Library API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43347885",
+    "_collection_link": "https://go.postman.co/collection/43347885-54216390-e0d0-48a1-b62c-7aeb0916cb18?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Add Book",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let newName = pm.variables.replaceIn('{{$randomCompanyName}}')\r",
+              "let newIsbn = pm.variables.replaceIn('{{$randomInt}}') + 26\r",
+              "let newAisle = pm.variables.replaceIn('{{$randomInt}}')\r",
+              "let newAuthor = pm.variables.replaceIn('{{$randomFullName}}')\r",
+              "\r",
+              "pm.collectionVariables.set('randomName', newName)\r",
+              "pm.collectionVariables.set('randomISBN' ,newIsbn)\r",
+              "pm.collectionVariables.set('randomAISLE',newAisle)\r",
+              "pm.collectionVariables.set('randomAuthor',newAuthor)"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let myResponse =pm.response.json()\r",
+              "\r",
+              "let newID = myResponse.ID\r",
+              "\r",
+              "pm.collectionVariables.set(\"newID\" , newID)\r",
+              "\r",
+              "console.log(myResponse.ID)\r",
+              "\r",
+              "pm.test('check if the response contains the correct message',function(){\r",
+              "    pm.expect(myResponse.Msg).to.eql(\"successfully added\")\r",
+              "})\r",
+              "\r",
+              "pm.test('Check if we have 200 status code',function(){\r",
+              "    pm.response.to.have.status(200)\r",
+              "})\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\":\"{{randomName}}\",\r\n\"isbn\":\"{{randomISBN}}\",\r\n\"aisle\":\"{{randomAISLE}}\",\r\n\"author\":\"{{randomAuthor}}\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/Addbook.php",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "Addbook.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Read The Book",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status code is 200',function(){\r",
+              "    pm.response.to.have.status(200)\r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BaseUrl}}GetBook.php?ID={{newID}}",
+          "host": [
+            "{{BaseUrl}}GetBook",
+            "php"
+          ],
+          "query": [
+            {
+              "key": "ID",
+              "value": "{{newID}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete The Book",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let myResponse=pm.response.json()\r",
+              "\r",
+              "pm.test('Book is successfully deleted', function () {\r",
+              "    pm.expect(myResponse.msg).to.eql(\"book is successfully deleted\")\r",
+              "})"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\r\n\"ID\" : \"{{newID}}\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}DeleteBook.php",
+          "host": [
+            "{{BaseUrl}}DeleteBook",
+            "php"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseUrl",
+      "value": ""
+    },
+    {
+      "key": "randomName",
+      "value": ""
+    },
+    {
+      "key": "randomISBN",
+      "value": ""
+    },
+    {
+      "key": "randomAISLE",
+      "value": ""
+    },
+    {
+      "key": "randomAuthor",
+      "value": ""
+    },
+    {
+      "key": "newID",
+      "value": ""
+    }
+  ]
+}
